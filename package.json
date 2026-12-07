@@ -1,0 +1,22 @@
+{
+  "name": "sends-campus-events",
+  "version": "1.0.0",
+  "description": "SENDS 校园活动聚合与时间轴系统（桑梓实验室 2026 纳新全栈作品）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [
+    "campus-events",
+    "timeline",
+    "express",
+    "sqlite",
+    "sends"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  }
+}

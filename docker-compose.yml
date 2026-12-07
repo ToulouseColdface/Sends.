@@ -1,0 +1,20 @@
+services:
+  sends:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sends-campus-events
+    restart: unless-stopped
+    ports:
+      # 直接映射到宿主机 80 端口，输入服务器 IP 即可直接访问（无需加端口号）
+      - "80:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/app/data
+      # 答辩现场清理测试数据的默认管理口令，可按需修改
+      - ADMIN_PASSCODE=sends2026
+    volumes:
+      # 将 SQLite 单文件数据库持久化挂载到宿主机 ./data 目录，重启/重建容器不丢数据
+      - ./data:/app/data
