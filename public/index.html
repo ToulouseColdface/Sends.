@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENDS · 校园活动聚合与时间轴系统</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top Minimal Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="menuBtn" type="button" class="icon-btn" aria-label="打开导航菜单" title="菜单">
+          <!-- Three vertical dots + three horizontal lines -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3c4043" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5" cy="6.5" r="1.35" fill="#3c4043" stroke="none"></circle>
+            <line x1="9.5" y1="6.5" x2="19.5" y2="6.5"></line>
+            <circle cx="5" cy="12" r="1.35" fill="#3c4043" stroke="none"></circle>
+            <line x1="9.5" y1="12" x2="19.5" y2="12"></line>
+            <circle cx="5" cy="17.5" r="1.35" fill="#3c4043" stroke="none"></circle>
+            <line x1="9.5" y1="17.5" x2="19.5" y2="17.5"></line>
+          </svg>
+        </button>
+
+        <button id="topBrandBtn" type="button" class="top-brand hidden" title="返回首页">
+          <span id="topBrandLogo"></span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <button id="openPublishBtn" type="button" class="btn-outline-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>发布活动</span>
+        </button>
+
+        <button id="openProfileBtn" type="button" class="avatar-btn" title="个人资料与偏好" aria-label="编辑个人资料">
+          <span id="headerAvatarText">访</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Slide-out Google-style Sidebar Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay hidden" aria-hidden="true">
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="drawerPanel" class="drawer-panel" role="navigation" aria-label="主导航">
+      <div class="drawer-header">
+        <button id="drawerLogoBtn" type="button" class="drawer-logo-btn" title="返回首页">
+          <span id="drawerBrandLogo"></span>
+        </button>
+        <button id="closeDrawerBtn" type="button" class="icon-btn-sm" aria-label="关闭侧边栏">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="sidebarNav" class="drawer-nav"></nav>
+
+      <div class="drawer-footer">
+        <button data-nav="settings" type="button" class="nav-item" id="sidebarSettingsBtn">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>设置与关于</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content -->
+  <main id="mainContent" class="main-container">
+    <div class="loading-shell">正在加载 SENDS 校园活动数据...</div>
+  </main>
+
+  <!-- Event Detail Modal -->
+  <div id="detailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="活动详情">
+    <div id="detailModalContent" class="modal-card modal-lg"></div>
+  </div>
+
+  <!-- Publish Event Modal -->
+  <div id="publishModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="发布新活动">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">发布新活动</h2>
+          <p class="modal-subtitle">提交后将实时写入数据库，并同步至 SENDS 探索流与时间轴</p>
+        </div>
+        <button id="closePublishBtn" type="button" class="icon-btn-sm" aria-label="关闭发布表单">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="publishForm" class="modal-body form-stack" novalidate>
+        <div id="publishError" class="alert-error hidden"></div>
+
+        <div class="form-field">
+          <label for="pubTitle">活动名称 <span class="req">*</span></label>
+          <input id="pubTitle" type="text" maxlength="80" placeholder="例如：2026 华大冬季算法交流赛" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="pubCategory">活动类型 <span class="req">*</span></label>
+            <select id="pubCategory">
+              <option value="学科竞赛">学科竞赛</option>
+              <option value="学术讲座">学术讲座</option>
+              <option value="社团活动">社团活动</option>
+              <option value="交流分享">交流分享</option>
+              <option value="文体演出">文体演出</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="pubAudience">面向对象 / 学院 <span class="req">*</span></label>
+            <select id="pubAudience">
+              <option value="全校">全校</option>
+              <option value="计算机科学与技术学院">计算机科学与技术学院</option>
+              <option value="建筑学院">建筑学院</option>
+              <option value="新闻与传播学院">新闻与传播学院</option>
+              <option value="经济与金融学院">经济与金融学院</option>
+              <option value="机电及自动化学院">机电及自动化学院</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="pubPublisherType">发布者类型 <span class="req">*</span></label>
+            <select id="pubPublisherType">
+              <option value="official">学院官方（浅红描边）</option>
+              <option value="org">学生组织（浅蓝描边）</option>
+              <option value="student">学生个人（浅灰描边）</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="pubPublisherName">发布者名称 <span class="req">*</span></label>
+            <input id="pubPublisherName" type="text" maxlength="40" placeholder="例如：桑梓实验室 / 你的昵称" />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="pubNeedsReg" type="checkbox" checked />
+          <span>此活动需要提前报名（卡片与时间轴将明确区分报名截止日与活动举办期）</span>
+        </label>
+
+        <div id="pubRegDatesRow" class="form-grid-2 sub-panel">
+          <div class="form-field">
+            <label for="pubRegStart">报名开始日期</label>
+            <input id="pubRegStart" type="date" />
+          </div>
+          <div class="form-field">
+            <label for="pubRegEnd">报名截止日期 <span class="req">*</span></label>
+            <input id="pubRegEnd" type="date" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="pubStart">活动开始日期 <span class="req">*</span></label>
+            <input id="pubStart" type="date" />
+          </div>
+          <div class="form-field">
+            <label for="pubEnd">活动结束日期 <span class="req">*</span></label>
+            <input id="pubEnd" type="date" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="pubLocation">参与方式 / 地点 / 链接</label>
+          <input id="pubLocation" type="text" maxlength="160" placeholder="例如：厦门校区王源兴国际会议中心 / 报名链接或群号" />
+        </div>
+
+        <div class="form-field">
+          <label for="pubDesc">活动介绍 <span class="req">*</span></label>
+          <textarea id="pubDesc" rows="3" maxlength="1000" placeholder="简明介绍活动内容、亮点、面向人群或报名材料要求..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelPublishBtn" type="button" class="btn-ghost-pill">取消</button>
+          <button id="submitPublishBtn" type="submit" class="btn-solid-pill">确认发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Edit Modal -->
+  <div id="profileModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="编辑个人资料">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">个人中心</h2>
+        <button id="closeProfileBtn" type="button" class="icon-btn-sm" aria-label="关闭个人资料">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="profileForm" class="modal-body form-stack" novalidate>
+        <div class="profile-preview-row">
+          <div id="profilePreviewAvatar" class="avatar-preview">访</div>
+          <div>
+            <div id="profilePreviewName" class="profile-preview-name">访客同学</div>
+            <div class="profile-preview-hint">实时联动首页问候语与评论默认昵称</div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="profNickname">个人昵称 <span class="req">*</span></label>
+          <input id="profNickname" type="text" maxlength="24" />
+        </div>
+
+        <div class="form-field">
+          <label>头像主题色</label>
+          <div id="avatarColorSwatches" class="swatch-row"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="profCollege">所属学院</label>
+          <select id="profCollege">
+            <option value="计算机科学与技术学院">计算机科学与技术学院</option>
+            <option value="建筑学院">建筑学院</option>
+            <option value="新闻与传播学院">新闻与传播学院</option>
+            <option value="经济与金融学院">经济与金融学院</option>
+            <option value="机电及自动化学院">机电及自动化学院</option>
+            <option value="全校">其他学院</option>
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="profGrade">年级</label>
+            <input id="profGrade" type="text" maxlength="20" placeholder="例如：2025 级" />
+          </div>
+          <div class="form-field">
+            <label for="profBio">个性签名</label>
+            <input id="profBio" type="text" maxlength="60" placeholder="一句话介绍自己" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelProfileBtn" type="button" class="btn-ghost-pill">取消</button>
+          <button type="submit" class="btn-solid-pill">保存资料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google-style Bottom Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/timeline.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

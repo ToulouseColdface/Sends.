@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#E5E7EB" stroke-width="2"/>
+  <!-- Campus clock-tower gable -->
+  <path d="M15 26L32 12L49 26" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Clock dial -->
+  <circle cx="32" cy="34" r="12" stroke="#18181B" stroke-width="2.8" fill="#FFFFFF"/>
+  <!-- Clock hands -->
+  <path d="M32 34V26.5M32 34L38 37" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="34" r="2" fill="#18181B"/>
+  <!-- Timeline track & milestone nodes -->
+  <line x1="12" y1="53" x2="52" y2="53" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="18" cy="53" r="2.8" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
+  <circle cx="32" cy="53" r="3.4" fill="#18181B"/>
+  <circle cx="46" cy="53" r="2.8" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
+  <line x1="32" y1="46" x2="32" y2="50" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 76" fill="none" role="img" aria-label="SENDS 校园活动聚合与时间轴系统黑白极简 Logo">
+  <!-- Emblem: Campus Roof + Clock Hands + Timeline Track -->
+  <g transform="translate(8, 6)">
+    <path d="M11 24L30 8L49 24" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="30" cy="33" r="12.5" stroke="#18181B" stroke-width="2.8" fill="#FFFFFF"/>
+    <path d="M30 33V25M30 33L36.5 36.5" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="30" cy="33" r="2.1" fill="#18181B"/>
+    <line x1="30" y1="45.5" x2="30" y2="52" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="7" y1="55" x2="53" y2="55" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="15" cy="55" r="3" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
+    <circle cx="30" cy="55" r="3.5" fill="#18181B"/>
+    <circle cx="45" cy="55" r="3" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
+  </g>
+  <!-- Monochrome Wordmark -->
+  <text x="80" y="51" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="42" font-weight="700" letter-spacing="-1.5">SENDS</text>
+  <circle cx="232" cy="46.5" r="4" fill="#18181B"/>
+  <line x1="82" y1="60" x2="236" y2="60" stroke="#D4D4D8" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
